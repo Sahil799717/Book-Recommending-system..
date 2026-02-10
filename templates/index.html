@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Recommender</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+</head>
+
+<body style="background:black;color:white">
+
+<nav class="navbar" style="background:#00a65a">
+    <a class="navbar-brand">Book Recommender</a>
+    <ul class="nav navbar-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/recommend">Recommend</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Top 50 Books</h1>
+    <div class="row">
+        {% for i in range(book_name|length) %}
+        <div class="col-md-3" style="margin-top:30px">
+            <img src="{{ image[i] }}" class="img-responsive">
+            <p>{{ book_name[i] }}</p>
+            <p>{{ author[i] }}</p>
+            <p>Votes: {{ votes[i] }}</p>
+            <p>Rating: {{ rating[i] }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

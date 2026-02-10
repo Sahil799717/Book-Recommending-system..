@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommend Books</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+</head>
+
+<body style="background:black;color:white">
+
+<nav class="navbar" style="background:#00a65a">
+    <a class="navbar-brand">Book Recommender</a>
+    <ul class="nav navbar-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/recommend">Recommend</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Recommend Books</h1>
+
+    <form method="post" action="/recommend_books">
+        <input type="text" name="user_input" class="form-control" placeholder="Enter book name">
+        <br>
+        <button class="btn btn-warning btn-lg">Recommend</button>
+    </form>
+
+    {% if error %}
+        <p class="text-danger">{{ error }}</p>
+    {% endif %}
+
+    <div class="row">
+        {% if data %}
+            {% for book in data %}
+            <div class="col-md-3" style="margin-top:30px">
+                <img src="{{ book[2] }}" class="img-responsive">
+                <p>{{ book[0] }}</p>
+                <p>{{ book[1] }}</p>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
